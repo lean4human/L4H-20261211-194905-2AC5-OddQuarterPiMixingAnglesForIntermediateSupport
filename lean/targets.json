@@ -24,6 +24,30 @@
           "value": "对任意量子比特数和任意大小严格介于二与计算基总大小之间的目标集合，如果存在归一化且逐项非零的目标振幅，使每个计算基点都满足模长条件，那么混合角模两倍圆周率只能取四分之一圆周率的奇数倍。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict support bounds exclude size two and the full basis. Zero cosine is outside the tangent domain. The printed signed power can only satisfy the positive right side when that power is positive.",
+        "correspondence": {
+          "conclusion": "The mixing angle belongs to one of four classes modulo twice pi, represented by the odd multiples of a quarter of pi within a full turn.",
+          "correspondence": "A support-indexed family can be extended by zero to all basis strings. Universal implication over that extension is equivalent to an existence premise for a conclusion independent of the extension.",
+          "definitions": "Binary basis strings, differing-bit distance, tangent, and complex modulus represent the ingredients of the printed equation.",
+          "hypotheses": "Support is strictly intermediate in size. One normalized family of nonzero target coefficients satisfies the printed equation at every basis point for a real angle with nonzero cosine.",
+          "reviewer": "site-review-HRMtCiXgPAhGOZ2Ac9hSJahj1BK2NAs7GGu8cBYbN54",
+          "scope": "The review concerns the magnitude equation and its proposed angle restriction. Section Six subsequently invokes the conjecture in a circuit support-exclusion argument.",
+          "source_statement": "The second paragraph of Section Six on page seven of the first arXiv version explicitly conjectures the four mixing angles for the magnitude equation."
+        },
+        "dependencies": "The original paper supplies normalization, distance, tangent, and the pointwise magnitude condition. The frozen proposition imports Mathlib for the finite, real, and complex objects.",
+        "domains": "The natural qubit count fixes a finite Boolean basis, the finite target set draws from that basis, the angle is real and the amplitudes are complex.",
+        "evidence": {
+          "audit_sha256": "80709af255bfbf1ce456cfe1eaa67672a63b287feb5e7444183f193764aa3a54",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ff31716b94bba62b5412eca2a58a895f6ac1eab61d93b79f3af2a691023920c"
+        },
+        "nonvacuity": "The cardinality bounds first admit a target set at two qubits. The documented three-qubit example uses four target states and one eighth of pi in the tangent domain.",
+        "preparer": "site-publication-30c2d7c4abba647e769b06c3e9781af1908bf813",
+        "reviewer": "site-review-HRMtCiXgPAhGOZ2Ac9hSJahj1BK2NAs7GGu8cBYbN54",
+        "source_sha256": "8846ce957a8461fd4f6b113acb5db2a088344876f04c13c007e71dc5a6926f25",
+        "target_digest": "92c0bb94c23ae525ff3891b490edd1aff1966d6f5aa5f36e635f95292b9b5bf7"
+      },
       "source": {
         "authors": [
           "Michael Streif",
@@ -35,7 +59,7 @@
         "revision": "30c2d7c4abba647e769b06c3e9781af1908bf813",
         "sha256": "8846ce957a8461fd4f6b113acb5db2a088344876f04c13c007e71dc5a6926f25"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "92c0bb94c23ae525ff3891b490edd1aff1966d6f5aa5f36e635f95292b9b5bf7"
     }
   }
