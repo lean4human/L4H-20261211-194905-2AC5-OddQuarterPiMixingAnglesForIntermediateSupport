@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-194905-2AC5-OddQuarterPiMixingAnglesForIntermediateSupport",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $n\\in\\mathbb N$, every target set $S\\subseteq B_n$ with $2<|S|<2^n$, and every real mixing angle $\\beta$ with $\\cos\\beta\\ne 0$, suppose there are amplitudes $(\\alpha_t)_{t\\in S}$ in $\\mathbb C$ such that $\\alpha_t\\ne 0$ for every $t\\in S$ and $\\sum_{t\\in S}|\\alpha_t|^2=1$. Suppose also that for every $l\\in B_n$,\n$$\n(\\cos\\beta)^n\\left|\\sum_{t\\in S}(-i\\tau)^{\\Delta(t,l)}\\alpha_t\\right|\n=\\frac{1}{\\sqrt{2^n}}.\n$$\nStreif and Leib conjectured that $\\beta$ is congruent modulo $2\\pi$ to one of\n$$\n\\frac{\\pi}{4},\\qquad \\frac{3\\pi}{4},\\qquad \\frac{5\\pi}{4},\\qquad \\frac{7\\pi}{4}.\n$$\nThe cosine power is outside the absolute value in the printed Equation Twenty-Eight.",
+          "title": "Streif and Leib’s mixing angle conjecture for intermediate support",
+          "value": "For every number of qubits and every target set of size strictly between two and the computational basis size, the existence of normalized, everywhere nonzero target amplitudes satisfying the magnitude condition at every basis state forces the mixing angle to be an odd multiple of a quarter of pi modulo twice pi."
+        },
+        "zh": {
+          "statement": "对任意 $n\\in\\mathbb N$、任意满足 $2<|S|<2^n$ 的目标集合 $S\\subseteq B_n$，以及任意满足 $\\cos\\beta\\ne 0$ 的实混合角 $\\beta$，设存在复振幅 $(\\alpha_t)_{t\\in S}$，使每个 $t\\in S$ 都有 $\\alpha_t\\ne 0$，且 $\\sum_{t\\in S}|\\alpha_t|^2=1$。再设对每个 $l\\in B_n$ 都有\n$$\n(\\cos\\beta)^n\\left|\\sum_{t\\in S}(-i\\tau)^{\\Delta(t,l)}\\alpha_t\\right|\n=\\frac{1}{\\sqrt{2^n}}.\n$$\n斯特赖夫与莱布猜测，$\\beta$ 模 $2\\pi$ 同余于下列四角之一。\n$$\n\\frac{\\pi}{4},\\qquad \\frac{3\\pi}{4},\\qquad \\frac{5\\pi}{4},\\qquad \\frac{7\\pi}{4}.\n$$\n印刷版第二十八式的余弦幂位于绝对值之外。",
+          "title": "斯特赖夫与莱布关于中间支撑的混合角猜想",
+          "value": "对任意量子比特数和任意大小严格介于二与计算基总大小之间的目标集合，如果存在归一化且逐项非零的目标振幅，使每个计算基点都满足模长条件，那么混合角模两倍圆周率只能取四分之一圆周率的奇数倍。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michael Streif",
+          "Martin Leib"
+        ],
+        "locator": "Page seven of the first arXiv version, Section Six, second paragraph, immediately after Equation Twenty-Eight.",
+        "path": "README.md",
+        "prior_credit": "Michael Streif and Martin Leib proposed the conjecture. TrureTuring supplied the three-qubit circuit witness in its refutation of the unrestricted support exclusion.",
+        "revision": "30c2d7c4abba647e769b06c3e9781af1908bf813",
+        "sha256": "8846ce957a8461fd4f6b113acb5db2a088344876f04c13c007e71dc5a6926f25"
+      },
+      "state": "preparing",
+      "target_digest": "92c0bb94c23ae525ff3891b490edd1aff1966d6f5aa5f36e635f95292b9b5bf7"
+    }
+  }
 }
