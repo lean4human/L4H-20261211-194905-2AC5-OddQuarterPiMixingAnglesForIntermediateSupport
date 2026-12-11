@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $n\\in\\mathbb N$, let $B_n=\\{0,1\\}^n$ be the computational basis. For $t,l\\in B_n$, let $\\Delta(t,l)$ be the number of coordinates in which $t$ and $l$ differ.",
+      "id": "computational-basis-and-hamming-distance",
+      "lean_fragment": "∀ (n : ℕ) (targets : Finset (Fin n → Bool)) (β : ℝ)\n      (α : (Fin n → Bool) → ℂ),\n    let distance := fun (t l : Fin n → Bool) =>\n      (Finset.univ.filter (fun i : Fin n => t i ≠ l i)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\in\\mathbb N$, every target set $S\\subseteq B_n$ with $2<|S|<2^n$",
+      "id": "strict-intermediate-support",
+      "lean_fragment": "2 < targets.card →\n      targets.card < 2 ^ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real mixing angle $\\beta$ with $\\cos\\beta\\ne 0$, set $\\tau=\\tan\\beta$.",
+      "id": "angle-domain-and-tangent",
+      "lean_fragment": "Real.cos β ≠ 0 →\n      (∀ t ∈ targets, α t ≠ 0) →\n      targets.sum (fun t => ‖α t‖ ^ 2) = 1 →\n      (∀ l : Fin n → Bool,\n        Real.cos β ^ n *\n          ‖targets.sum (fun t =>\n            (-Complex.I * Complex.ofReal (Real.tan β)) ^ distance t l * α t)‖ =\n          (Real.sqrt ((2 : ℝ) ^ n))⁻¹) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "suppose there are amplitudes $(\\alpha_t)_{t\\in S}$ in $\\mathbb C$ such that $\\alpha_t\\ne 0$ for every $t\\in S$ and $\\sum_{t\\in S}|\\alpha_t|^2=1$.",
+      "id": "genuine-normalized-amplitudes",
+      "lean_fragment": "(∀ t ∈ targets, α t ≠ 0) →\n      targets.sum (fun t => ‖α t‖ ^ 2) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose also that for every $l\\in B_n$,\n$$\n(\\cos\\beta)^n\\left|\\sum_{t\\in S}(-i\\tau)^{\\Delta(t,l)}\\alpha_t\\right|\n=\\frac{1}{\\sqrt{2^n}}.\n$$",
+      "id": "pointwise-magnitude-equation",
+      "lean_fragment": "(∀ l : Fin n → Bool,\n        Real.cos β ^ n *\n          ‖targets.sum (fun t =>\n            (-Complex.I * Complex.ofReal (Real.tan β)) ^ distance t l * α t)‖ =\n          (Real.sqrt ((2 : ℝ) ^ n))⁻¹) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Streif and Leib conjectured that $\\beta$ is congruent modulo $2\\pi$ to one of\n$$\n\\frac{\\pi}{4},\\qquad \\frac{3\\pi}{4},\\qquad \\frac{5\\pi}{4},\\qquad \\frac{7\\pi}{4}.\n$$",
+      "id": "four-angle-necessity",
+      "lean_fragment": "∃ k : ℤ,\n        let angle := β - 2 * Real.pi * (k : ℝ)\n        angle = Real.pi / 4 ∨\n          angle = 3 * Real.pi / 4 ∨\n          angle = 5 * Real.pi / 4 ∨\n          angle = 7 * Real.pi / 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-30c2d7c4abba647e769b06c3e9781af1908bf813",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks whether normalized nonzero target amplitudes satisfying the magnitude condition at every basis state force the mixing angle to be an odd multiple of a quarter of pi, modulo a full turn.",
+      "credit": "Michael Streif and Martin Leib proposed the conjecture in their 2020 paper. TrureTuring formalized a related circuit with four nonzero output amplitudes on three qubits at one eighth of pi.",
+      "motivation": "Streif and Leib used a proposed restriction on the mixing angle to study when a level-one quantum approximate optimization circuit can produce a genuine superposition of intermediate size.",
+      "statement": "For every $n\\in\\mathbb N$, every target set $S\\subseteq B_n$ with $2<|S|<2^n$, and every real mixing angle $\\beta$ with $\\cos\\beta\\ne 0$, suppose there are amplitudes $(\\alpha_t)_{t\\in S}$ in $\\mathbb C$ such that $\\alpha_t\\ne 0$ for every $t\\in S$ and $\\sum_{t\\in S}|\\alpha_t|^2=1$. Suppose also that for every $l\\in B_n$,\n$$\n(\\cos\\beta)^n\\left|\\sum_{t\\in S}(-i\\tau)^{\\Delta(t,l)}\\alpha_t\\right|\n=\\frac{1}{\\sqrt{2^n}}.\n$$\nStreif and Leib conjectured that $\\beta$ is congruent modulo $2\\pi$ to one of\n$$\n\\frac{\\pi}{4},\\qquad \\frac{3\\pi}{4},\\qquad \\frac{5\\pi}{4},\\qquad \\frac{7\\pi}{4}.\n$$\nThe cosine power is outside the absolute value in the printed Equation Twenty-Eight.",
+      "title": "Streif and Leib’s mixing angle conjecture for intermediate support"
+    },
+    "zh": {
+      "contribution": "形式化命题询问，若目标振幅归一化且逐项非零，并在每个计算基点满足模长条件，混合角是否在相差整数个整周的意义下只能是四分之一圆周率的奇数倍。",
+      "credit": "迈克尔·斯特赖夫与马丁·莱布于二〇二〇年提出这项猜想。TrureTuring 形式化了一个相关的三量子比特线路，在混合角为八分之一圆周率时得到四个非零输出振幅。",
+      "motivation": "斯特赖夫与莱布借助对混合角的限制来研究一级量子近似优化线路何时能够产生中间大小支撑的真正叠加。",
+      "statement": "对任意 $n\\in\\mathbb N$、任意满足 $2<|S|<2^n$ 的目标集合 $S\\subseteq B_n$，以及任意满足 $\\cos\\beta\\ne 0$ 的实混合角 $\\beta$，设存在复振幅 $(\\alpha_t)_{t\\in S}$，使每个 $t\\in S$ 都有 $\\alpha_t\\ne 0$，且 $\\sum_{t\\in S}|\\alpha_t|^2=1$。再设对每个 $l\\in B_n$ 都有\n$$\n(\\cos\\beta)^n\\left|\\sum_{t\\in S}(-i\\tau)^{\\Delta(t,l)}\\alpha_t\\right|\n=\\frac{1}{\\sqrt{2^n}}.\n$$\n斯特赖夫与莱布猜测，$\\beta$ 模 $2\\pi$ 同余于下列四角之一。\n$$\n\\frac{\\pi}{4},\\qquad \\frac{3\\pi}{4},\\qquad \\frac{5\\pi}{4},\\qquad \\frac{7\\pi}{4}.\n$$\n印刷版第二十八式的余弦幂位于绝对值之外。",
+      "title": "斯特赖夫与莱布关于中间支撑的混合角猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-194905-2AC5-OddQuarterPiMixingAnglesForIntermediateSupport",
+  "review_scope": {
+    "boundary_cases": "The strict support bounds exclude size two and the full basis. Zero cosine is outside the tangent domain. The printed signed power can only satisfy the positive right side when that power is positive.",
+    "correspondence": {
+      "conclusion": "The mixing angle belongs to one of four classes modulo twice pi, represented by the odd multiples of a quarter of pi within a full turn.",
+      "correspondence": "A support-indexed family can be extended by zero to all basis strings. Universal implication over that extension is equivalent to an existence premise for a conclusion independent of the extension.",
+      "definitions": "Binary basis strings, differing-bit distance, tangent, and complex modulus represent the ingredients of the printed equation.",
+      "hypotheses": "Support is strictly intermediate in size. One normalized family of nonzero target coefficients satisfies the printed equation at every basis point for a real angle with nonzero cosine.",
+      "reviewer": "site-review-HRMtCiXgPAhGOZ2Ac9hSJahj1BK2NAs7GGu8cBYbN54",
+      "scope": "The review concerns the magnitude equation and its proposed angle restriction. Section Six subsequently invokes the conjecture in a circuit support-exclusion argument.",
+      "source_statement": "The second paragraph of Section Six on page seven of the first arXiv version explicitly conjectures the four mixing angles for the magnitude equation."
+    },
+    "dependencies": "The original paper supplies normalization, distance, tangent, and the pointwise magnitude condition. The frozen proposition imports Mathlib for the finite, real, and complex objects.",
+    "domains": "The natural qubit count fixes a finite Boolean basis, the finite target set draws from that basis, the angle is real and the amplitudes are complex.",
+    "nonvacuity": "The cardinality bounds first admit a target set at two qubits. The documented three-qubit example uses four target states and one eighth of pi in the tangent domain.",
+    "preparer": "site-publication-30c2d7c4abba647e769b06c3e9781af1908bf813",
+    "reviewer": "site-review-HRMtCiXgPAhGOZ2Ac9hSJahj1BK2NAs7GGu8cBYbN54",
+    "source_sha256": "8846ce957a8461fd4f6b113acb5db2a088344876f04c13c007e71dc5a6926f25",
+    "target_digest": "92c0bb94c23ae525ff3891b490edd1aff1966d6f5aa5f36e635f95292b9b5bf7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michael Streif",
+      "Martin Leib"
+    ],
+    "locator": "Page seven of the first arXiv version, Section Six, second paragraph, immediately after Equation Twenty-Eight.",
+    "path": "README.md",
+    "prior_credit": "Michael Streif and Martin Leib proposed the conjecture. TrureTuring supplied the three-qubit circuit witness in its refutation of the unrestricted support exclusion.",
+    "revision": "30c2d7c4abba647e769b06c3e9781af1908bf813",
+    "sha256": "8846ce957a8461fd4f6b113acb5db2a088344876f04c13c007e71dc5a6926f25"
+  },
+  "source_digest": "8846ce957a8461fd4f6b113acb5db2a088344876f04c13c007e71dc5a6926f25",
+  "sources": {
+    "README.md": {
+      "sha256": "8846ce957a8461fd4f6b113acb5db2a088344876f04c13c007e71dc5a6926f25"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (targets : Finset (Fin n → Bool)) (β : ℝ)\n      (α : (Fin n → Bool) → ℂ),\n    let distance := fun (t l : Fin n → Bool) =>\n      (Finset.univ.filter (fun i : Fin n => t i ≠ l i)).card\n    2 < targets.card →\n      targets.card < 2 ^ n →\n      Real.cos β ≠ 0 →\n      (∀ t ∈ targets, α t ≠ 0) →\n      targets.sum (fun t => ‖α t‖ ^ 2) = 1 →\n      (∀ l : Fin n → Bool,\n        Real.cos β ^ n *\n          ‖targets.sum (fun t =>\n            (-Complex.I * Complex.ofReal (Real.tan β)) ^ distance t l * α t)‖ =\n          (Real.sqrt ((2 : ℝ) ^ n))⁻¹) →\n      ∃ k : ℤ,\n        let angle := β - 2 * Real.pi * (k : ℝ)\n        angle = Real.pi / 4 ∨\n          angle = 3 * Real.pi / 4 ∨\n          angle = 5 * Real.pi / 4 ∨\n          angle = 7 * Real.pi / 4\n",
+    "state": "preparing",
+    "target_digest": "92c0bb94c23ae525ff3891b490edd1aff1966d6f5aa5f36e635f95292b9b5bf7"
+  },
+  "target_id": "proposition"
+}
