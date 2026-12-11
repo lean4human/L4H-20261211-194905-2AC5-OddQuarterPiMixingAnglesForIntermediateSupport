@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal basis strings have distance zero and the empty bit string has distance zero from itself.",
+      "clause": "computational-basis-and-hamming-distance",
+      "conclusion": "The resulting natural number is the exponent of the complex tangent factor in the pointwise magnitude equation.",
+      "definitions": "Functions from the finite coordinate type to Bool encode the binary basis. The filter counts coordinates with unequal bits.",
+      "dependencies": "Section Four defines the Hamming distance by bit flips. Counting differing coordinates gives the same distance on binary strings.",
+      "hypotheses": "The distance is defined for every pair of basis strings. Membership in the target set enters later through its finite sum.",
+      "nonvacuity": "Every dimension admits bit strings and the distance is defined before any support restriction is imposed.",
+      "quantifiers": "The qubit count ranges over all natural numbers. Both arguments of the distance range over all bit strings of that length.",
+      "scope_and_credit": "This is the basis and distance convention of Streif and Leib used to express their level-one QAOA conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Support of size two and full support are excluded. Counts zero and one also admit no eligible target set.",
+      "clause": "strict-intermediate-support",
+      "conclusion": "The size hypotheses delimit the cases in which the magnitude condition must force membership in the four angle classes.",
+      "definitions": "The Lean finite set stores distinct basis strings and its cardinality is the number of target states.",
+      "dependencies": "Section Six opens with both strict inequalities. The basis has two choices independently at each coordinate.",
+      "hypotheses": "The cardinality is strictly greater than two and strictly less than the cardinality of the entire basis.",
+      "nonvacuity": "Three qubits give eight basis points, so the stated strict inequalities admit a four-element target set.",
+      "quantifiers": "For each qubit count the implication ranges over every finite subset of its computational basis.",
+      "scope_and_credit": "The bound comes from the authors’ intermediate-support setting. This clause supplies the domain of their angle conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a zero of cosine, the unfactored mixer is supported at the bitwise complement of each input. The full pointwise magnitude condition would then require full target support.",
+      "clause": "angle-domain-and-tangent",
+      "conclusion": "Each eligible real angle is checked through its cosine power and tangent in the magnitude equation.",
+      "definitions": "The tangent parameter is Real.tan of the same angle, included into the complex scalars in the sum.",
+      "dependencies": "Section Five defines the tangent after Equation Seventeen, and the printed Equation Twenty-Eight uses it as the distance factor.",
+      "hypotheses": "The cosine must be nonzero, which is the domain where the printed tangent factorization is valid.",
+      "nonvacuity": "The domain is inhabited, for example by zero and by one eighth of pi. The remaining antecedents still govern the implication.",
+      "quantifiers": "The mixing angle is universally quantified over the real numbers subject to the displayed cosine hypothesis.",
+      "scope_and_credit": "The explicit cosine hypothesis expresses the domain of the authors’ factored equation in a setting with a total tangent function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coefficient that vanishes at a target is excluded. Values outside the target set can be fixed to zero upon extending the family.",
+      "clause": "genuine-normalized-amplitudes",
+      "conclusion": "If an amplitude family obeys these conditions and the pointwise equation, the same angle conclusion follows.",
+      "definitions": "A total complex function supplies the coefficients. Only its restriction to the target set appears in the conditions.",
+      "dependencies": "Page three specifies normalization before Equation Four. Section Six defines a genuine superposition by nonvanishing of all target coefficients.",
+      "hypotheses": "Every coefficient on the target set is nonzero and the sum of its squared complex norms equals one.",
+      "nonvacuity": "Four coefficients of one half on a four-point support meet both nonvanishing and normalization.",
+      "quantifiers": "One family of amplitudes is chosen for the whole target set. The angle conclusion is independent of its values.",
+      "scope_and_credit": "The normalization and nonvanishing hypotheses express the original authors’ amplitude convention and definition of genuine support.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-distance summand has exponent zero. The right side is positive, so odd qubit counts with negative cosine cannot satisfy the printed equality.",
+      "clause": "pointwise-magnitude-equation",
+      "conclusion": "The entire pointwise equality is an antecedent of the four-angle consequence.",
+      "definitions": "The summand is the complex amplitude times the negative imaginary tangent factor to the Hamming distance, and the norm is complex modulus.",
+      "dependencies": "Equation Seven is the modulus condition at all basis strings, and Equation Twenty-Eight is its printed factored form. Equation Six supplies separate spectrum phases.",
+      "hypotheses": "The printed signed cosine power multiplies the modulus of the sum. This equals the reciprocal of the square root of the basis size at each point.",
+      "nonvacuity": "The handoff records a paper-and-pencil witness on three qubits at one eighth of pi with the same magnitude at all eight basis points.",
+      "quantifiers": "Every basis string is tested using the same support, mixing angle and amplitude family.",
+      "scope_and_credit": "The signed factor is transcribed as printed. The nearby argument using a common nonzero distance shift concerns a special case of the equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The periodic convention covers arbitrary real representatives. Both the predicate in the magnitude antecedent and the conclusion are invariant under a full turn.",
+      "clause": "four-angle-necessity",
+      "conclusion": "The representative belongs to the four odd quarter multiples of pi within a full turn. The claim is a necessary condition.",
+      "definitions": "Subtracting twice pi times an integer from the angle represents congruence modulo twice pi.",
+      "dependencies": "The second paragraph of Section Six explicitly states the four listed possibilities immediately after Equation Twenty-Eight.",
+      "hypotheses": "The implication assumes a genuinely supported, normalized family satisfying the same pointwise magnitude equalities throughout the basis.",
+      "nonvacuity": "The four representatives are distinct in one full turn. The recorded witness at one eighth of pi exercises the antecedent outside those classes.",
+      "quantifiers": "Whenever the fixed inputs meet all hypotheses, some integer gives a suitable representative of the mixing angle.",
+      "scope_and_credit": "Michael Streif and Martin Leib proposed this angle restriction. The TrureTuring declaration resolves the related universal support exclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3ff31716b94bba62b5412eca2a58a895f6ac1eab61d93b79f3af2a691023920c",
+  "repository": "lean4human/L4H-20261211-194905-2AC5-OddQuarterPiMixingAnglesForIntermediateSupport",
+  "reviewer_operation": "site-review-HRMtCiXgPAhGOZ2Ac9hSJahj1BK2NAs7GGu8cBYbN54",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page three of the first arXiv version supplies the normalized complex amplitudes, the magnitude condition at all basis strings and the Hamming distance. Section Five provides the tangent parameter. Section Six on page seven provides the strict support bounds, the nonvanishing convention, the signed magnitude equation and the authors’ four-angle conjecture. The hypotheses and angle implication are all present in the frozen statement and Lean target. The period of the mixer magnitude gives the four representatives their interpretation modulo a full turn.",
+  "source_digest": "8846ce957a8461fd4f6b113acb5db2a088344876f04c13c007e71dc5a6926f25",
+  "target_id": "proposition"
+}
